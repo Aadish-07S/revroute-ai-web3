@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 
 // Development LAN API URL configuration
 // For Physical Mobile Phones running Expo Go, set LAN_IP to your laptop's Wi-Fi IP address (e.g., '192.168.1.5')
-const LAN_IP = '192.168.1.100'; 
+const LAN_IP = '192.168.0.105'; 
 
 const getApiBaseUrl = () => {
   if (process.env.EXPO_PUBLIC_API_URL) {
