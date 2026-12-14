@@ -1,0 +1,120 @@
+export default {
+  // Common Navigation & Tabs
+  home: "முகப்பு",
+  fuel: "எரிபொருள்",
+  maintenance: "பராமரிப்பு",
+  repair: "பராமரிப்பு",
+  trips: "பயணங்கள்",
+  notifications: "அறிவிப்புகள்",
+  profile: "சுயவிவரம்",
+  vehicle: "வாகனம்",
+
+  // Action Buttons & Labels
+  submit: "சமர்ப்பிக்கவும்",
+  cancel: "ரத்து செய்",
+  save: "சேமிக்கவும்",
+  confirm: "உறுதி செய்",
+  back: "பின்செல்",
+  takePhoto: "புகைப்படம் எடுக்கவும்",
+  selectDoc: "ஆவணத்தை தேர்ந்தெடுக்கவும்",
+  uploadAnalyze: "பதிவேற்றி பகுப்பாய்வு செய்",
+  confirmSubmit: "உறுதிசெய்து சமர்ப்பிக்கவும்",
+  verifyBeforeSubmit: "சமர்ப்பிப்பதற்கு முன் விவரங்களை சரிபார்க்கவும்",
+  editDetails: "விவரங்களை திருத்து",
+  retry: "மீண்டும் முயற்சிக்கவும்",
+  loading: "ஏற்றப்படுகிறது...",
+  processing: "OCR பகுப்பாய்வு செய்யப்படுகிறது...",
+  success: "வெற்றி",
+  error: "பிழை",
+  viewDetails: "விவரங்களை பார்",
+
+  // Header & Dashboard
+  welcomeDriver: "வரவேற்கிறோம், ஓட்டுனர்",
+  motto: "கண்டறி. பகுப்பாய்வு செய். மீட்டெடு.",
+  quickActions: "விரைவு செயல்பாடுகள்",
+  assignedTruck: "ஒதுக்கப்பட்ட வாகனம்",
+  activeShipment: "செயலில் உள்ள பயணம்",
+  status: "நிலை",
+  recentActivity: "சமீபத்திய பதிவுகள்",
+  logFuel: "எரிபொருள் பதிவு செய்ய",
+  reportRepair: "பராமரிப்பு பதிவு செய்ய",
+  myVehicle: "எனது வாகன விவரங்கள்",
+  driverTrips: "ஒதுக்கப்பட்ட பயணங்கள்",
+
+  // Auth / Login
+  loginTitle: "ரெவ்ரூட் AI ஓட்டுனர் முனையம்",
+  loginSubtitle: "பதிவுகளை சமர்ப்பிக்க உங்கள் கணக்கில் உள்நுழையவும்",
+  emailLabel: "மின்னஞ்சல் முகவரி",
+  passwordLabel: "கடவுச்சொல்",
+  signInButton: "ஓட்டுனராக உள்நுழைக",
+  selectDemoAccount: "மாதிரி ஓட்டுனர் கணக்கை தேர்வு செய்",
+  switchDriver: "ஓட்டுனர் கணக்கை மாற்று",
+  managerNotice: "மேலாளர் கணக்குகள் இணைய போர்டல் மூலம் உள்நுழைய வேண்டும்.",
+
+  // Fuel Fields & Labels
+  addFuel: "எரிபொருள் சேர்க்கவும்",
+  fuelHistory: "எரிபொருள் பதிவுகள்",
+  fuelStation: "எரிபொருள் நிலையம்",
+  litersFilled: "நிரப்பப்பட்ட லிட்டர்கள்",
+  pricePerLiter: "ஒரு லிட்டர் விலை",
+  totalCost: "மொத்த செலவு",
+  fuelType: "எரிபொருள் வகை",
+  invoiceNumber: "விலைப்பட்டியல் எண்",
+  odometer: "ஓடோமீட்டர் அளவு (கி.மீ)",
+  fuelDate: "எரிபொருள் நிரப்பிய தேதி",
+  captureFuelBill: "எரிபொருள் ரசீதை படம் எடுக்கவும்",
+  fuelBillSubtitle: "ரசீதை புகைப்படம் எடுக்கவும் அல்லது கீழேயுள்ள மாதிரி ரசீதை தேர்வு செய்யவும்.",
+  sampleReceipts: "மாதிரி ரசீதுகள்:",
+
+  // Maintenance Fields & Labels
+  addMaintenance: "பராமரிப்பு பதிவு சேர்க்கவும்",
+  maintenanceHistory: "பராமரிப்பு பதிவுகள்",
+  serviceCenter: "சேவை மையம் / பட்டறை",
+  repairType: "பராமரிப்பு வகை",
+  partsCost: "பாகங்கள் செலவு (₹)",
+  laborCost: "கூலி செலவு (₹)",
+  totalRepairCost: "மொத்த பராமரிப்பு செலவு (₹)",
+  serviceDate: "பராமரிப்பு தேதி",
+  captureRepairBill: "பராமரிப்பு ரசீதை படம் எடுக்கவும்",
+  repairBillSubtitle: "பட்டறை ரசீதை புகைப்படம் எடுக்கவும் அல்லது கீழே தேர்வு செய்யவும்.",
+
+  // OCR Review Screen Labels
+  reviewTitle: "OCR தரவை சரிபார்க்கவும்",
+  reviewSubtitle: "சமர்ப்பிப்பதற்கு முன் ரசீது விவரங்களை சரிபார்க்கவும்",
+  originalReceipt: "அசல் ரசீது படம்",
+  detailsVerificationRequired: "விவரங்களை சரிபார்க்க வேண்டும்",
+  mathWarning: "கணக்கிடப்பட்ட தொகையும் ரசீது தொகையும் வேறுபடுகின்றன.",
+  ocrSuccessMessage: "ரசீது விவரங்கள் எடுக்கப்பட்டன. சரிபார்க்கவும்.",
+
+  // Trips Screen
+  assignedTripsTitle: "ஒதுக்கப்பட்ட பயணங்கள்",
+  origin: "புறப்படும் இடம்",
+  destination: "செல்லும் இடம்",
+  cargo: "சரக்கு",
+  weight: "எடை",
+  activeTrip: "செயலில் உள்ள பயணம்",
+  completedTrips: "முடிந்த பயணங்கள்",
+  noTrips: "செயலில் உள்ள பயணங்கள் இல்லை.",
+
+  // Notifications Screen
+  alertsTitle: "அறிவிப்புகள்",
+  noNotifications: "புதிய அறிவிப்புகள் இல்லை.",
+
+  // Profile & Settings
+  driverProfile: "ஓட்டுனர் சுயவிவரம்",
+  languageSelector: "மொழி / Language",
+  englishOption: "English",
+  tamilOption: "தமிழ்",
+  licenseNumber: "ஓட்டுனர் உரிம எண்",
+  phoneNumber: "தொலைபேசி எண்",
+  currentLanguage: "தற்போதைய மொழி",
+  signOut: "வெளியேறு",
+  confirmSignOut: "நிச்சயமாக வெளியேற விரும்புகிறீர்களா?",
+
+  // Messages & Alerts
+  submittedSuccessfully: "வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது!",
+  submissionFailed: "சமர்ப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  networkError: "இணைய இணைப்பு தோல்வியடைந்தது. இணைப்பை சரிபார்க்கவும்.",
+  fillRequiredFields: "தேவையான அனைத்து விவரங்களையும் நிரப்பவும்.",
+  cameraError: "புகைப்படம் எடுக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+};

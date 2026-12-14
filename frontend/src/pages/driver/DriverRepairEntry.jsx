@@ -56,7 +56,7 @@ export default function DriverRepairEntry({ currentUser, setDriverPage }) {
     try {
       setSubmitting(true);
       setSuccessMsg(null);
-      await api.submitDriverRepair(form);
+      await api.submitDriverRepair(form, driverId);
       setSuccessMsg('Repair report and uploaded bill saved to Central Database! Available in Management Maintenance & Billing Audits.');
       setTimeout(() => {
         setDriverPage('history');

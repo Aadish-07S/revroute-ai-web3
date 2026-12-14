@@ -69,19 +69,19 @@ export default function Dashboard({ setActivePage }) {
   return (
     <div className="p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8">
       {/* Scope Clarification Alert Banner */}
-      <div className="p-4 bg-slate-900 text-white rounded-xl sm:rounded-2xl shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="p-2.5 rounded-lg bg-teal-500/20 text-teal-400 shrink-0">
-            <ShieldAlert size={20} />
+      <div className="p-4 sm:p-5 bg-[#111C30] text-white rounded-xl sm:rounded-2xl shadow-md border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="p-2.5 rounded-xl bg-[#0D9488]/20 text-[#0D9488] border border-[#0D9488]/30 shrink-0">
+            <ShieldAlert size={22} />
           </div>
           <div className="min-w-0">
-            <p className="text-xs sm:text-sm font-semibold truncate">Total Potential Financial Impact: ₹{kpis.total_potential_financial_impact.toLocaleString('en-IN')}</p>
-            <p className="text-[11px] sm:text-xs text-slate-300 leading-snug">Combines separate billing leakage, maintenance cost overruns, and fuel cost variances. Human verification required before recovery.</p>
+            <p className="text-xs sm:text-sm font-bold tracking-tight truncate">Total Potential Financial Impact: <span className="font-mono text-teal-300">₹{kpis.total_potential_financial_impact.toLocaleString('en-IN')}</span></p>
+            <p className="text-[11px] sm:text-xs text-slate-300 leading-snug mt-0.5">Combines separate billing leakage, maintenance cost overruns, and fuel cost variances. Human verification required before recovery.</p>
           </div>
         </div>
         <button
           onClick={() => setActivePage('billing-audit')}
-          className="w-full sm:w-auto px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-xs font-bold rounded-lg text-white transition-colors flex items-center justify-center gap-1.5 shrink-0"
+          className="w-full sm:w-auto px-4 py-2.5 bg-[#4169E1] hover:bg-blue-600 text-xs font-bold rounded-lg text-white transition-all shadow-sm flex items-center justify-center gap-1.5 shrink-0"
         >
           <span>Run Audits</span>
           <ArrowRight size={14} />

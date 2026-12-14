@@ -51,7 +51,7 @@ export default function DriverFuelEntry({ currentUser, setDriverPage }) {
     try {
       setSubmitting(true);
       setSuccessMsg(null);
-      await api.submitDriverFuel(form);
+      await api.submitDriverFuel(form, driverId);
       setSuccessMsg('Fuel entry saved to Central Database! Automatically available in Management Fuel Audit.');
       setTimeout(() => {
         setDriverPage('history');

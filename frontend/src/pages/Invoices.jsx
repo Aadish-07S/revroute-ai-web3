@@ -84,7 +84,7 @@ export default function Invoices() {
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="w-full sm:w-auto px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg shadow-xs flex items-center justify-center gap-1.5 transition-colors shrink-0"
+          className="w-full sm:w-auto px-4 py-2 bg-[#4169E1] hover:bg-blue-600 text-white text-xs font-bold rounded-lg shadow-xs flex items-center justify-center gap-1.5 transition-colors shrink-0"
         >
           <Plus size={16} /> Add Invoice
         </button>
@@ -97,16 +97,16 @@ export default function Invoices() {
           <Receipt size={40} className="mx-auto text-slate-400 mb-3" />
           <h3 className="font-bold text-slate-800 text-sm sm:text-base">No Invoices Found</h3>
           <p className="text-xs text-slate-500 mt-1 mb-4">Record invoices to run billing audit engine.</p>
-          <button onClick={() => setIsModalOpen(true)} className="px-4 py-2 bg-blue-600 text-white text-xs font-semibold rounded-lg">
+          <button onClick={() => setIsModalOpen(true)} className="px-4 py-2 bg-[#4169E1] text-white text-xs font-bold rounded-lg">
             Add Invoice
           </button>
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden">
           {/* Scrollable Container for Table */}
           <div className="overflow-x-auto min-w-full block">
             <table className="w-full text-left text-sm min-w-[700px]">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-semibold tracking-wider">
+              <thead className="bg-slate-100/90 border-b border-slate-200 text-slate-600 uppercase text-[11px] font-bold tracking-wider">
                 <tr>
                   <th className="px-4 sm:px-5 py-3.5">Invoice #</th>
                   <th className="px-4 sm:px-5 py-3.5">Shipment ID</th>
@@ -121,13 +121,13 @@ export default function Invoices() {
               <tbody className="divide-y divide-slate-200">
                 {invoices.map((inv) => (
                   <tr key={inv.invoice_id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="px-4 sm:px-5 py-4 font-bold text-blue-600 font-mono text-xs">{inv.invoice_number}</td>
+                    <td className="px-4 sm:px-5 py-4 font-bold text-[#4169E1] font-mono text-xs">{inv.invoice_number}</td>
                     <td className="px-4 sm:px-5 py-4 text-slate-700 font-mono text-xs">{inv.shipment_id}</td>
-                    <td className="px-4 sm:px-5 py-4 text-slate-600 text-xs sm:text-sm">{inv.invoice_date}</td>
-                    <td className="px-4 sm:px-5 py-4 text-slate-700">₹{inv.billed_freight_amount.toLocaleString('en-IN')}</td>
-                    <td className="px-4 sm:px-5 py-4 text-slate-700">₹{inv.billed_fuel_surcharge.toLocaleString('en-IN')}</td>
-                    <td className="px-4 sm:px-5 py-4 text-slate-700">₹{inv.billed_detention_charge.toLocaleString('en-IN')}</td>
-                    <td className="px-4 sm:px-5 py-4 font-bold text-slate-900">₹{inv.total_billed_amount.toLocaleString('en-IN')}</td>
+                    <td className="px-4 sm:px-5 py-4 text-slate-600 text-xs sm:text-sm font-mono">{inv.invoice_date}</td>
+                    <td className="px-4 sm:px-5 py-4 text-slate-700 font-mono text-xs">₹{inv.billed_freight_amount.toLocaleString('en-IN')}</td>
+                    <td className="px-4 sm:px-5 py-4 text-slate-700 font-mono text-xs">₹{inv.billed_fuel_surcharge.toLocaleString('en-IN')}</td>
+                    <td className="px-4 sm:px-5 py-4 text-slate-700 font-mono text-xs">₹{inv.billed_detention_charge.toLocaleString('en-IN')}</td>
+                    <td className="px-4 sm:px-5 py-4 font-bold text-slate-900 font-mono text-xs">₹{inv.total_billed_amount.toLocaleString('en-IN')}</td>
                     <td className="px-4 sm:px-5 py-4"><StatusBadge status={inv.verification_status} /></td>
                   </tr>
                 ))}

@@ -58,7 +58,7 @@ export default function Customers() {
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="w-full sm:w-auto px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg shadow-xs flex items-center justify-center gap-1.5 transition-colors shrink-0"
+          className="w-full sm:w-auto px-4 py-2 bg-[#4169E1] hover:bg-blue-600 text-white text-xs font-bold rounded-lg shadow-xs flex items-center justify-center gap-1.5 transition-colors shrink-0"
         >
           <Plus size={16} /> Add Customer
         </button>
@@ -73,17 +73,17 @@ export default function Customers() {
           <p className="text-xs text-slate-500 mt-1 mb-4">Add your first logistics customer to create contracts and shipments.</p>
           <button
             onClick={() => setIsModalOpen(true)}
-            className="px-4 py-2 bg-blue-600 text-white text-xs font-semibold rounded-lg"
+            className="px-4 py-2 bg-[#4169E1] text-white text-xs font-bold rounded-lg"
           >
             Add Customer
           </button>
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden">
           {/* Scrollable Container for Table */}
           <div className="overflow-x-auto min-w-full block">
             <table className="w-full text-left text-sm min-w-[500px]">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-semibold tracking-wider">
+              <thead className="bg-slate-100/90 border-b border-slate-200 text-slate-600 uppercase text-[11px] font-bold tracking-wider">
                 <tr>
                   <th className="px-4 sm:px-6 py-3.5">Customer ID</th>
                   <th className="px-4 sm:px-6 py-3.5">Customer Name</th>
@@ -94,7 +94,7 @@ export default function Customers() {
               <tbody className="divide-y divide-slate-200">
                 {customers.map((c) => (
                   <tr key={c.customer_id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="px-4 sm:px-6 py-4 font-bold text-blue-600 font-mono text-xs">{c.customer_id}</td>
+                    <td className="px-4 sm:px-6 py-4 font-bold text-[#4169E1] font-mono text-xs">{c.customer_id}</td>
                     <td className="px-4 sm:px-6 py-4 font-semibold text-slate-900">{c.customer_name}</td>
                     <td className="px-4 sm:px-6 py-4 text-slate-600 text-xs sm:text-sm">{c.contact || 'N/A'}</td>
                     <td className="px-4 sm:px-6 py-4 text-right">
@@ -125,7 +125,7 @@ export default function Customers() {
               placeholder="e.g. CUST-105"
               value={form.customer_id}
               onChange={(e) => setForm({ ...form, customer_id: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4169E1]"
             />
           </div>
           <div>
@@ -136,7 +136,7 @@ export default function Customers() {
               placeholder="e.g. South Logistics Pvt Ltd"
               value={form.customer_name}
               onChange={(e) => setForm({ ...form, customer_name: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4169E1]"
             />
           </div>
           <div>
@@ -146,7 +146,7 @@ export default function Customers() {
               placeholder="+91 98000 11111 / contact@domain.com"
               value={form.contact}
               onChange={(e) => setForm({ ...form, contact: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#4169E1]"
             />
           </div>
           <div className="flex justify-end gap-3 pt-4 border-t border-slate-200">
@@ -159,7 +159,7 @@ export default function Customers() {
             </button>
             <button
               type="submit"
-              className="px-4 py-2 bg-blue-600 text-white text-xs font-semibold rounded-lg hover:bg-blue-500"
+              className="px-4 py-2 bg-[#4169E1] text-white text-xs font-bold rounded-lg hover:bg-blue-600"
             >
               Save Customer
             </button>

@@ -1,14 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, RefreshControl, ActivityIndicator } from 'reactSize' || require('react-native');
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, RefreshControl, ActivityIndicator } from 'react-native';
 import Header from '../../components/Header';
 import Card from '../../components/Card';
 import Badge from '../../components/Badge';
 import { colors } from '../../theme/colors';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../i18n';
 import { driverApi } from '../../services/api';
 
 export default function FuelHistoryScreen({ onNavigateToAdd, onBack }) {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -58,7 +60,7 @@ export default function FuelHistoryScreen({ onNavigateToAdd, onBack }) {
 
         <View style={styles.detailGrid}>
           <View style={styles.detailCol}>
-            <Text style={styles.label}>Fuel Station</Text>
+            <Text style={styles.label}>{t('fuelStation')}</Text>
             <Text style={styles.value}>{item.fuel_station || 'N/A'}</Text>
           </View>
           <View style={styles.detailCol}>
@@ -69,21 +71,21 @@ export default function FuelHistoryScreen({ onNavigateToAdd, onBack }) {
 
         <View style={styles.detailGrid}>
           <View style={styles.detailCol}>
-            <Text style={styles.label}>Volume (L)</Text>
+            <Text style={styles.label}>{t('litersFilled')}</Text>
             <Text style={styles.value}>{item.liters_filled} L</Text>
           </View>
           <View style={styles.detailCol}>
-            <Text style={styles.label}>Rate / Liter</Text>
+            <Text style={styles.label}>{t('pricePerLiter')}</Text>
             <Text style={styles.value}>₹{item.price_per_liter}</Text>
           </View>
           <View style={styles.detailCol}>
-            <Text style={styles.label}>Total Cost</Text>
+            <Text style={styles.label}>{t('totalCost')}</Text>
             <Text style={styles.costValue}>₹{item.total_cost.toLocaleString()}</Text>
           </View>
         </View>
 
         {item.odometer_reading > 0 && (
-          <Text style={styles.odometerText}>⚡ Odometer: {item.odometer_reading.toLocaleString()} km</Text>
+          <Text style={styles.odometerText}>⚡ {t('odometer')}: {item.odometer_reading.toLocaleString()} km</Text>
         )}
 
         <View style={styles.ocrStatusRow}>
@@ -97,7 +99,7 @@ export default function FuelHistoryScreen({ onNavigateToAdd, onBack }) {
   return (
     <View style={styles.container}>
       <Header 
-        title="Fuel Log History" 
+        title={t('fuelHistory')} 
         subtitle="Manage and review fuel fill-up submissions" 
         showBack={!!onBack}
         onBack={onBack}
@@ -105,7 +107,7 @@ export default function FuelHistoryScreen({ onNavigateToAdd, onBack }) {
 
       <View style={styles.topActions}>
         <TouchableOpacity style={styles.addButton} onPress={onNavigateToAdd}>
-          <Text style={styles.addButtonText}>+ Add Fuel Receipt</Text>
+          <Text style={styles.addButtonText}>+ {t('addFuel')}</Text>
         </TouchableOpacity>
       </View>
 

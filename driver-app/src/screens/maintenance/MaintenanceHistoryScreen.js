@@ -5,10 +5,12 @@ import Card from '../../components/Card';
 import Badge from '../../components/Badge';
 import { colors } from '../../theme/colors';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../i18n';
 import { driverApi } from '../../services/api';
 
 export default function MaintenanceHistoryScreen({ onNavigateToAdd, onBack }) {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -58,26 +60,26 @@ export default function MaintenanceHistoryScreen({ onNavigateToAdd, onBack }) {
 
         <View style={styles.detailGrid}>
           <View style={styles.detailCol}>
-            <Text style={styles.label}>Repair Type</Text>
+            <Text style={styles.label}>{t('repairType')}</Text>
             <Text style={styles.value}>{item.repair_type || 'General Service'}</Text>
           </View>
           <View style={styles.detailCol}>
-            <Text style={styles.label}>Service Center</Text>
+            <Text style={styles.label}>{t('serviceCenter')}</Text>
             <Text style={styles.value}>{item.service_center || 'N/A'}</Text>
           </View>
         </View>
 
         <View style={styles.detailGrid}>
           <View style={styles.detailCol}>
-            <Text style={styles.label}>Parts Cost</Text>
+            <Text style={styles.label}>{t('partsCost')}</Text>
             <Text style={styles.value}>₹{(item.parts_cost || 0).toLocaleString()}</Text>
           </View>
           <View style={styles.detailCol}>
-            <Text style={styles.label}>Labor Cost</Text>
+            <Text style={styles.label}>{t('laborCost')}</Text>
             <Text style={styles.value}>₹{(item.labor_cost || 0).toLocaleString()}</Text>
           </View>
           <View style={styles.detailCol}>
-            <Text style={styles.label}>Total Repair</Text>
+            <Text style={styles.label}>{t('totalRepairCost')}</Text>
             <Text style={styles.costValue}>₹{(item.total_repair_cost || 0).toLocaleString()}</Text>
           </View>
         </View>
@@ -99,7 +101,7 @@ export default function MaintenanceHistoryScreen({ onNavigateToAdd, onBack }) {
   return (
     <View style={styles.container}>
       <Header 
-        title="Maintenance Logs" 
+        title={t('maintenanceHistory')} 
         subtitle="Track reported vehicle repairs and service bills" 
         showBack={!!onBack}
         onBack={onBack}
@@ -107,7 +109,7 @@ export default function MaintenanceHistoryScreen({ onNavigateToAdd, onBack }) {
 
       <View style={styles.topActions}>
         <TouchableOpacity style={styles.addButton} onPress={onNavigateToAdd}>
-          <Text style={styles.addButtonText}>+ Report Maintenance / Repair</Text>
+          <Text style={styles.addButtonText}>+ {t('addMaintenance')}</Text>
         </TouchableOpacity>
       </View>
 

@@ -6,17 +6,19 @@ import Button from '../../components/Button';
 import Badge from '../../components/Badge';
 import { colors } from '../../theme/colors';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../i18n';
 
 export default function ProfileScreen({ onBack }) {
   const { user, logout, switchDemoDriver } = useAuth();
+  const { t, language, setLanguage } = useLanguage();
 
   const handleLogout = () => {
     Alert.alert(
-      'Sign Out',
-      'Are you sure you want to sign out of RevRoute AI Driver Mobile?',
+      t('signOut'),
+      t('confirmSignOut'),
       [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Sign Out', style: 'destructive', onPress: () => logout() },
+        { text: t('cancel'), style: 'cancel' },
+        { text: t('signOut'), style: 'destructive', onPress: () => logout() },
       ]
     );
   };
@@ -24,7 +26,7 @@ export default function ProfileScreen({ onBack }) {
   return (
     <View style={styles.container}>
       <Header 
-        title="Driver Profile" 
+        title={t('driverProfile')} 
         subtitle="Credentials, assigned vehicle, and mobile preferences" 
         showBack={!!onBack}
         onBack={onBack}
@@ -45,8 +47,32 @@ export default function ProfileScreen({ onBack }) {
           </View>
         </Card>
 
+        {/* Language Selector Card */}
+        <Card style={styles.langCard}>
+          <Text style={styles.sectionTitle}>🌐 {t('languageSelector')}</Text>
+          <View style={styles.langBtnRow}>
+            <TouchableOpacity
+              style={[styles.langBtn, language === 'en' && styles.activeLangBtn]}
+              onPress={() => setLanguage('en')}
+            >
+              <Text style={[styles.langText, language === 'en' && styles.activeLangText]}>
+                🇬🇧 {t('englishOption')}
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.langBtn, language === 'ta' && styles.activeLangBtn]}
+              onPress={() => setLanguage('ta')}
+            >
+              <Text style={[styles.langText, language === 'ta' && styles.activeLangText]}>
+                🇮🇳 {t('tamilOption')}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </Card>
+
         <Card style={styles.infoCard}>
-          <Text style={styles.sectionTitle}>📋 Driver Information</Text>
+          <Text style={styles.sectionTitle}>📋 {t('driverProfile')}</Text>
 
           <View style={styles.infoRow}>
             <Text style={styles.label}>Driver ID:</Text>
@@ -54,23 +80,28 @@ export default function ProfileScreen({ onBack }) {
           </View>
 
           <View style={styles.infoRow}>
-            <Text style={styles.label}>Email Address:</Text>
+            <Text style={styles.label}>{t('emailLabel')}:</Text>
             <Text style={styles.value}>{user?.email || 'driver1@revroute.ai'}</Text>
           </View>
 
           <View style={styles.infoRow}>
-            <Text style={styles.label}>Phone Number:</Text>
+            <Text style={styles.label}>{t('phoneNumber')}:</Text>
             <Text style={styles.value}>{user?.phone_number || '+91 98765 11111'}</Text>
           </View>
 
           <View style={styles.infoRow}>
-            <Text style={styles.label}>Commercial License:</Text>
+            <Text style={styles.label}>{t('licenseNumber')}:</Text>
             <Text style={styles.value}>{user?.license_number || 'DL-TN01-20210001'}</Text>
           </View>
 
           <View style={styles.infoRow}>
-            <Text style={styles.label}>Assigned Vehicle:</Text>
+            <Text style={styles.label}>{t('assignedTruck')}:</Text>
             <Text style={styles.valueHighlight}>{user?.assigned_vehicle_id || 'TRK-101'}</Text>
+          </View>
+
+          <View style={styles.infoRow}>
+            <Text style={styles.label}>{t('currentLanguage')}:</Text>
+            <Text style={styles.valueHighlight}>{language === 'ta' ? 'தமிழ் (Tamil)' : 'English'}</Text>
           </View>
         </Card>
 
@@ -100,7 +131,7 @@ export default function ProfileScreen({ onBack }) {
         </Card>
 
         <Button
-          title="🚪 Sign Out"
+          title={`🚪 ${t('signOut')}`}
           onPress={handleLogout}
           variant="secondary"
           style={styles.logoutBtn}
@@ -162,6 +193,36 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 4,
+  },
+  langCard: {
+    marginBottom: 14,
+  },
+  langBtnRow: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  langBtn: {
+    flex: 1,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    alignItems: 'center',
+  },
+  activeLangBtn: {
+    borderColor: colors.primary,
+    backgroundColor: '#EFF6FF',
+  },
+  langText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.textPrimary,
+  },
+  activeLangText: {
+    color: colors.primary,
+    fontWeight: '800',
   },
   infoCard: {
     marginBottom: 14,

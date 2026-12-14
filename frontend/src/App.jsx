@@ -215,7 +215,7 @@ export default function App() {
     }
 
     return (
-      <div className="min-h-screen bg-[#F8FAFC]">
+      <div className="min-h-screen bg-[#F3F5F9]">
         <DriverHeader
           currentUser={currentUser}
           driverPage={driverPage}
@@ -223,7 +223,7 @@ export default function App() {
           onLogout={handleLogout}
           onSwitchPortal={() => setPortal('welcome')}
         />
-        <main className="bg-[#F8FAFC]">
+        <main className="bg-[#F3F5F9]">
           {renderDriverContent()}
         </main>
       </div>
@@ -245,7 +245,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC] max-w-full">
+    <div className="flex min-h-screen bg-[#F3F5F9] max-w-full">
       <Sidebar 
         activePage={activePage} 
         setActivePage={setActivePage} 
@@ -254,7 +254,7 @@ export default function App() {
       />
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header with Portal Switcher & Hamburger Toggle */}
-        <div className="bg-white border-b border-slate-200 px-4 sm:px-8 py-3 flex items-center justify-between shadow-xs sticky top-0 z-20 gap-3">
+        <div className="bg-white border-b border-slate-200/90 px-4 sm:px-8 py-3 flex items-center justify-between shadow-2xs sticky top-0 z-20 gap-3">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               onClick={() => setSidebarOpen(true)}
@@ -274,7 +274,7 @@ export default function App() {
             {/* Return to Welcome Page */}
             <button
               onClick={() => setPortal('welcome')}
-              className="px-2.5 sm:px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] sm:text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 shrink-0 border border-slate-200"
+              className="px-2.5 sm:px-3 py-1.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-[11px] sm:text-xs font-semibold rounded-lg transition-colors flex items-center gap-1.5 shrink-0 border border-slate-200"
               title="Return to Welcome Page"
             >
               <Home size={14} />
@@ -287,7 +287,7 @@ export default function App() {
                 setPortal('driver');
                 setDriverPage('login');
               }}
-              className="px-2.5 sm:px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-[11px] sm:text-xs font-semibold rounded-lg shadow-2xs transition-colors flex items-center gap-1.5 shrink-0"
+              className="px-2.5 sm:px-3.5 py-1.5 bg-[#111C30] hover:bg-[#1E293B] text-white text-[11px] sm:text-xs font-semibold rounded-lg shadow-2xs transition-colors flex items-center gap-1.5 shrink-0 border border-slate-700/50"
             >
               <Truck size={14} />
               <span>Driver Portal</span>
@@ -303,15 +303,15 @@ export default function App() {
             </button>
 
             <div className="flex items-center gap-2 border-l border-slate-200 pl-2 sm:pl-3">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-blue-50 text-[#4169E1] border border-blue-200 flex items-center justify-center font-bold text-xs shrink-0">
                 FM
               </div>
-              <span className="text-xs sm:text-sm font-medium text-slate-700 hidden sm:inline">{currentUser.name || 'Fleet Manager'}</span>
+              <span className="text-xs sm:text-sm font-semibold text-slate-800 hidden sm:inline">{currentUser.name || 'Fleet Manager'}</span>
             </div>
           </div>
         </div>
 
-        <main className="flex-1 bg-[#F8FAFC]">
+        <main className="flex-1 bg-[#F3F5F9]">
           {renderManagerContent()}
         </main>
       </div>

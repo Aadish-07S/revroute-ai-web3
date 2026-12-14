@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, RefreshControl, TouchableOpacity, Platform } from 'react-native';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../i18n';
 import { driverApi } from '../../services/api';
 import { COLORS } from '../../theme/colors';
 import Header from '../../components/Header';
@@ -9,6 +10,7 @@ import Badge from '../../components/Badge';
 
 export default function HomeScreen({ navigation }) {
   const { currentUser } = useAuth();
+  const { t } = useLanguage();
   const [vehicle, setVehicle] = useState(null);
   const [trips, setTrips] = useState([]);
   const [history, setHistory] = useState({ fuel_logs: [], maintenance_logs: [] });
@@ -57,7 +59,7 @@ export default function HomeScreen({ navigation }) {
         <Card style={styles.vehicleCard}>
           <View style={styles.vehicleHeader}>
             <View>
-              <Text style={styles.vehicleLabel}>Assigned Vehicle</Text>
+              <Text style={styles.vehicleLabel}>{t('assignedTruck')}</Text>
               <Text style={styles.vehicleId}>{assignedTruck}</Text>
             </View>
             <Badge label={vehicle?.status || 'Moving'} status={vehicle?.status || 'Moving'} />
@@ -80,13 +82,13 @@ export default function HomeScreen({ navigation }) {
         </Card>
 
         {/* Quick Actions Grid */}
-        <Text style={styles.sectionHeader}>Quick Submission Actions</Text>
+        <Text style={styles.sectionHeader}>{t('quickActions')}</Text>
         <View style={styles.actionGrid}>
           <TouchableOpacity
             style={[styles.actionBtn, { backgroundColor: COLORS.blue }]}
             onPress={() => navigation.navigate('Fuel', { screen: 'AddFuel' })}
           >
-            <Text style={styles.actionTitle}>+ Add Fuel Entry</Text>
+            <Text style={styles.actionTitle}>+ {t('addFuel')}</Text>
             <Text style={styles.actionSub}>Upload bill & log liters</Text>
           </TouchableOpacity>
 
@@ -94,13 +96,13 @@ export default function HomeScreen({ navigation }) {
             style={[styles.actionBtn, { backgroundColor: COLORS.dark }]}
             onPress={() => navigation.navigate('Maintenance', { screen: 'AddMaintenance' })}
           >
-            <Text style={styles.actionTitle}>+ Report Repair</Text>
+            <Text style={styles.actionTitle}>+ {t('reportRepair')}</Text>
             <Text style={styles.actionSub}>Log service & parts cost</Text>
           </TouchableOpacity>
         </View>
 
         {/* Today's Assigned Trip */}
-        <Text style={styles.sectionHeader}>Assigned Trip</Text>
+        <Text style={styles.sectionHeader}>{t('driverTrips')}</Text>
         {activeTrip ? (
           <Card style={styles.tripCard}>
             <View style={styles.tripRow}>
@@ -108,16 +110,16 @@ export default function HomeScreen({ navigation }) {
               <Badge label={activeTrip.status} status={activeTrip.status} />
             </View>
             <Text style={styles.tripRoute}>{activeTrip.origin} → {activeTrip.destination}</Text>
-            <Text style={styles.tripSub}>Distance: {activeTrip.distance_km} km | Cargo: {activeTrip.cargo_weight_kg} kg</Text>
+            <Text style={styles.tripSub}>{t('cargo')}: {activeTrip.cargo_weight_kg} kg</Text>
           </Card>
         ) : (
           <Card style={styles.emptyCard}>
-            <Text style={styles.emptyText}>No active trip assigned today for {assignedTruck}.</Text>
+            <Text style={styles.emptyText}>{t('noTrips')}</Text>
           </Card>
         )}
 
         {/* Recent Submissions Summary */}
-        <Text style={styles.sectionHeader}>Recent Driver Submission</Text>
+        <Text style={styles.sectionHeader}>{t('recentActivity')}</Text>
         {latestFuel ? (
           <Card style={styles.recentCard}>
             <View style={styles.tripRow}>

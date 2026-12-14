@@ -93,9 +93,9 @@ export default function Alerts({ setActivePage }) {
           <p className="text-xs text-slate-500 mt-1">Run billing, maintenance, or fuel audits to generate discrepancy alerts.</p>
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-x-auto min-w-full block">
+        <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-x-auto min-w-full block">
           <table className="w-full min-w-[650px] text-left text-sm">
-            <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-semibold tracking-wider">
+            <thead className="bg-slate-100/90 border-b border-slate-200 text-slate-600 uppercase text-[11px] font-bold tracking-wider">
               <tr>
                 <th className="px-4 sm:px-5 py-3.5">Alert ID</th>
                 <th className="px-4 sm:px-5 py-3.5">Category</th>
@@ -110,17 +110,17 @@ export default function Alerts({ setActivePage }) {
                 const audit = alt.audit_result || {};
                 return (
                   <tr key={alt.alert_id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="px-4 sm:px-5 py-4 font-bold text-blue-600 font-mono text-xs">{alt.alert_id}</td>
+                    <td className="px-4 sm:px-5 py-4 font-bold text-[#4169E1] font-mono text-xs">{alt.alert_id}</td>
                     <td className="px-4 sm:px-5 py-4 font-semibold text-slate-900">{alt.category}</td>
                     <td className="px-4 sm:px-5 py-4 text-slate-700 font-mono text-xs">{audit.reference_id || alt.audit_id}</td>
-                    <td className="px-4 sm:px-5 py-4 font-bold text-slate-900">
+                    <td className="px-4 sm:px-5 py-4 font-bold text-slate-900 font-mono text-xs">
                       ₹{(audit.potential_financial_impact || 0).toLocaleString('en-IN')}
                     </td>
                     <td className="px-4 sm:px-5 py-4"><StatusBadge status={alt.status} /></td>
                     <td className="px-4 sm:px-5 py-4 text-right">
                       <button
                         onClick={() => handleOpenReview(alt)}
-                        className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg shadow-2xs inline-flex items-center gap-1.5"
+                        className="px-3 py-1.5 bg-[#111C30] hover:bg-[#1E293B] text-white text-xs font-semibold rounded-lg shadow-2xs inline-flex items-center gap-1.5 border border-slate-700/50"
                       >
                         <Eye size={14} /> Review Alert
                       </button>

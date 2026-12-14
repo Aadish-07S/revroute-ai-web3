@@ -23,6 +23,10 @@ export default function Maintenance() {
 
   useEffect(() => {
     loadData();
+    const interval = setInterval(() => {
+      api.getMaintenanceLogs().then(setLogs).catch(() => {});
+    }, 10000);
+    return () => clearInterval(interval);
   }, []);
 
   const loadData = async () => {

@@ -23,3 +23,22 @@ env/
 .DS_Store
 Thumbs.db
 revroute_pre_driver_app_backup.db
+
+
+# Driver App generated files
+driver-app/node_modules/
+driver-app/.expo/
+driver-app/dist/
+
+# Database files
+revroute.db
+*.sqlite
+*.sqlite3
+
+# Runtime uploads
+uploads/
+
+# Temporary files
+scratch/
+
+driver-app/npx

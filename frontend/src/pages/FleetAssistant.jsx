@@ -76,10 +76,10 @@ export default function FleetAssistant({ initialQuestion = '', onSelectQuestion 
   return (
     <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-5xl mx-auto">
       {/* Header Banner */}
-      <div className="bg-slate-900 text-white p-5 sm:p-6 rounded-2xl shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-[#111C30] text-white p-5 sm:p-6 rounded-2xl shadow-xl border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600/30 text-blue-300 text-xs font-semibold border border-blue-500/30 mb-2">
-            <Sparkles size={14} className="text-teal-400" /> RevRoute AI Fleet Audit Assistant
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4169E1]/20 text-blue-300 text-xs font-bold border border-[#4169E1]/30 mb-2">
+            <Sparkles size={14} className="text-[#0D9488]" /> RevRoute AI Fleet Audit Assistant
           </div>
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight">AI Fleet Discrepancy & Baseline Assistant</h2>
           <p className="text-xs text-slate-300 mt-1 max-w-2xl">
@@ -96,28 +96,28 @@ export default function FleetAssistant({ initialQuestion = '', onSelectQuestion 
       </div>
 
       {/* Main Assistant Interface */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col min-h-[500px]">
+      <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden flex flex-col min-h-[500px]">
         {/* Messages Scroll Area */}
         <div className="flex-1 p-4 sm:p-6 space-y-5 overflow-y-auto max-h-[600px]">
           {messages.map((msg, idx) => (
             <div key={idx} className={`flex gap-3 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
               {msg.sender === 'assistant' && (
-                <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shadow-xs shrink-0 mt-0.5">
+                <div className="w-9 h-9 rounded-xl bg-[#4169E1] text-white flex items-center justify-center font-bold shadow-xs shrink-0 mt-0.5">
                   <Bot size={20} />
                 </div>
               )}
 
               <div className={`max-w-3xl space-y-3 ${
                 msg.sender === 'user'
-                  ? 'bg-blue-600 text-white p-4 rounded-2xl rounded-tr-none text-sm font-medium'
-                  : 'bg-slate-50 border border-slate-200 p-4 sm:p-5 rounded-2xl rounded-tl-none text-xs text-slate-800'
+                  ? 'bg-[#4169E1] text-white p-4 rounded-2xl rounded-tr-none text-sm font-medium shadow-2xs'
+                  : 'bg-slate-50/90 border border-slate-200 p-4 sm:p-5 rounded-2xl rounded-tl-none text-xs text-slate-800'
               }`}>
                 {msg.sender === 'assistant' && (
                   <div className="flex items-center justify-between border-b border-slate-200/80 pb-2">
                     <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                      <Sparkles size={15} className="text-blue-600" /> {msg.title || 'RevRoute AI Result'}
+                      <Sparkles size={15} className="text-[#4169E1]" /> {msg.title || 'RevRoute AI Result'}
                     </h4>
-                    <span className="text-[10px] bg-slate-200 text-slate-700 font-semibold px-2 py-0.5 rounded">Database Verified</span>
+                    <span className="text-[10px] bg-teal-50 text-[#0D9488] border border-teal-200 font-bold px-2 py-0.5 rounded">Database Verified</span>
                   </div>
                 )}
 
@@ -127,37 +127,37 @@ export default function FleetAssistant({ initialQuestion = '', onSelectQuestion 
 
                 {/* Structured Metrics Callout Grid if available */}
                 {msg.structuredData && Object.keys(msg.structuredData).length > 0 && (
-                  <div className="mt-3 p-3 bg-white rounded-xl border border-slate-200 space-y-2">
+                  <div className="mt-3 p-3 bg-white rounded-xl border border-slate-200/90 space-y-2">
                     <span className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block">Retrieved Metric Summary</span>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-center">
                       {msg.structuredData.actual_efficiency_km_l !== undefined && (
-                        <div className="p-2 bg-slate-50 rounded border">
+                        <div className="p-2 bg-slate-50 rounded border border-slate-200">
                           <span className="text-[10px] text-slate-500 block">Actual Efficiency</span>
-                          <span className="font-bold text-slate-900">{msg.structuredData.actual_efficiency_km_l} km/L</span>
+                          <span className="font-bold font-mono text-slate-900">{msg.structuredData.actual_efficiency_km_l} km/L</span>
                         </div>
                       )}
                       {msg.structuredData.baseline_efficiency_km_l !== undefined && (
-                        <div className="p-2 bg-slate-50 rounded border">
+                        <div className="p-2 bg-slate-50 rounded border border-slate-200">
                           <span className="text-[10px] text-slate-500 block">Baseline Efficiency</span>
-                          <span className="font-bold text-blue-600">{msg.structuredData.baseline_efficiency_km_l} km/L</span>
+                          <span className="font-bold font-mono text-[#4169E1]">{msg.structuredData.baseline_efficiency_km_l} km/L</span>
                         </div>
                       )}
                       {msg.structuredData.actual_cost !== undefined && (
-                        <div className="p-2 bg-slate-50 rounded border">
+                        <div className="p-2 bg-slate-50 rounded border border-slate-200">
                           <span className="text-[10px] text-slate-500 block">Actual Cost</span>
-                          <span className="font-bold text-slate-900">₹{msg.structuredData.actual_cost.toLocaleString('en-IN')}</span>
+                          <span className="font-bold font-mono text-slate-900">₹{msg.structuredData.actual_cost.toLocaleString('en-IN')}</span>
                         </div>
                       )}
                       {msg.structuredData.expected_cost !== undefined && (
-                        <div className="p-2 bg-slate-50 rounded border">
+                        <div className="p-2 bg-slate-50 rounded border border-slate-200">
                           <span className="text-[10px] text-slate-500 block">Expected Cost</span>
-                          <span className="font-bold text-teal-700">₹{msg.structuredData.expected_cost.toLocaleString('en-IN')}</span>
+                          <span className="font-bold font-mono text-[#0D9488]">₹{msg.structuredData.expected_cost.toLocaleString('en-IN')}</span>
                         </div>
                       )}
                       {msg.structuredData.cost_overrun !== undefined && (
-                        <div className="p-2 bg-slate-50 rounded border">
+                        <div className="p-2 bg-slate-50 rounded border border-slate-200">
                           <span className="text-[10px] text-slate-500 block">Overrun Amount</span>
-                          <span className="font-bold text-rose-600">₹{msg.structuredData.cost_overrun.toLocaleString('en-IN')}</span>
+                          <span className="font-bold font-mono text-rose-600">₹{msg.structuredData.cost_overrun.toLocaleString('en-IN')}</span>
                         </div>
                       )}
                     </div>
@@ -173,7 +173,7 @@ export default function FleetAssistant({ initialQuestion = '', onSelectQuestion 
                         <button
                           key={i}
                           onClick={() => handleAsk(sq)}
-                          className="px-2.5 py-1 bg-white hover:bg-blue-50 border border-slate-300 hover:border-blue-400 text-blue-700 text-[11px] font-medium rounded-lg transition-colors text-left"
+                          className="px-2.5 py-1 bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-400 text-[#4169E1] text-[11px] font-medium rounded-lg transition-colors text-left"
                         >
                           {sq}
                         </button>
@@ -186,7 +186,7 @@ export default function FleetAssistant({ initialQuestion = '', onSelectQuestion 
           ))}
 
           {loading && (
-            <div className="flex gap-3 items-center text-xs text-blue-600 font-semibold p-4 bg-blue-50/60 rounded-xl border border-blue-100 animate-pulse">
+            <div className="flex gap-3 items-center text-xs text-[#4169E1] font-semibold p-4 bg-blue-50/60 rounded-xl border border-blue-100 animate-pulse">
               <Bot size={20} className="animate-spin" />
               <span>Analyzing RevRoute database records and calculating baselines...</span>
             </div>
@@ -207,13 +207,13 @@ export default function FleetAssistant({ initialQuestion = '', onSelectQuestion 
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               placeholder="Ask a question about your fleet... (e.g. Compare TRK-101's fuel performance with its baseline)"
-              className="flex-1 px-4 py-3 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-blue-600 shadow-2xs"
+              className="flex-1 px-4 py-3 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-[#4169E1] shadow-2xs"
             />
 
             <button
               type="submit"
               disabled={loading || !question.trim()}
-              className="px-5 py-3 bg-blue-600 hover:bg-blue-500 disabled:bg-slate-300 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center gap-2 shrink-0"
+              className="px-5 py-3 bg-[#4169E1] hover:bg-blue-600 disabled:bg-slate-300 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center gap-2 shrink-0"
             >
               <span>Ask RevRoute AI</span>
               <Send size={16} />
@@ -224,3 +224,4 @@ export default function FleetAssistant({ initialQuestion = '', onSelectQuestion 
     </div>
   );
 }
+

@@ -1,0 +1,120 @@
+export default {
+  // Common Navigation & Tabs
+  home: "Home",
+  fuel: "Fuel",
+  maintenance: "Maintenance",
+  repair: "Repair",
+  trips: "Trips",
+  notifications: "Notifications",
+  profile: "Profile",
+  vehicle: "Vehicle",
+
+  // Action Buttons & Labels
+  submit: "Submit",
+  cancel: "Cancel",
+  save: "Save",
+  confirm: "Confirm",
+  back: "Back",
+  takePhoto: "Take Photo of Bill",
+  selectDoc: "Select Image or PDF",
+  uploadAnalyze: "Upload & Analyze Receipt",
+  confirmSubmit: "Confirm & Submit",
+  verifyBeforeSubmit: "Please verify details before submitting",
+  editDetails: "Edit Details",
+  retry: "Retry",
+  loading: "Loading...",
+  processing: "Processing OCR Extraction...",
+  success: "Success",
+  error: "Error",
+  viewDetails: "View Details",
+
+  // Header & Dashboard
+  welcomeDriver: "Welcome, Driver",
+  motto: "Detect. Analyze. Recover.",
+  quickActions: "Quick Actions",
+  assignedTruck: "Assigned Vehicle",
+  activeShipment: "Active Shipment",
+  status: "Status",
+  recentActivity: "Recent Submissions",
+  logFuel: "Log Fuel Entry",
+  reportRepair: "Report Repair / Maintenance",
+  myVehicle: "My Vehicle Specs",
+  driverTrips: "Assigned Trips",
+
+  // Auth / Login
+  loginTitle: "RevRoute AI Driver Terminal",
+  loginSubtitle: "Sign in with your driver credentials to submit logs",
+  emailLabel: "Email Address",
+  passwordLabel: "Password",
+  signInButton: "Sign In as Driver",
+  selectDemoAccount: "Select Demo Driver Account",
+  switchDriver: "Switch Driver Profile",
+  managerNotice: "Manager accounts must log in via the RevRoute AI Manager Web Portal.",
+
+  // Fuel Fields & Labels
+  addFuel: "Add Fuel Entry",
+  fuelHistory: "Fuel Logs & Receipts",
+  fuelStation: "Fuel Station / Vendor",
+  litersFilled: "Liters Filled",
+  pricePerLiter: "Price per Liter",
+  totalCost: "Total Cost",
+  fuelType: "Fuel Type",
+  invoiceNumber: "Invoice Number",
+  odometer: "Odometer Reading (Km)",
+  fuelDate: "Fuel Fill Date",
+  captureFuelBill: "Capture or Select Fuel Bill",
+  fuelBillSubtitle: "Take a photo of your physical fuel receipt or select a receipt below.",
+  sampleReceipts: "Or Try Sample Receipts:",
+
+  // Maintenance Fields & Labels
+  addMaintenance: "Report Maintenance / Repair",
+  maintenanceHistory: "Maintenance Logs & Receipts",
+  serviceCenter: "Service Center / Workshop",
+  repairType: "Repair / Service Type",
+  partsCost: "Parts Cost (₹)",
+  laborCost: "Labor Cost (₹)",
+  totalRepairCost: "Total Repair Cost (₹)",
+  serviceDate: "Service / Repair Date",
+  captureRepairBill: "Capture or Select Repair Invoice",
+  repairBillSubtitle: "Take a photo of your workshop bill or select a receipt below.",
+
+  // OCR Review Screen Labels
+  reviewTitle: "Review OCR Extracted Data",
+  reviewSubtitle: "Verify AI-extracted values against receipt image before submitting",
+  originalReceipt: "Original Receipt Image",
+  detailsVerificationRequired: "Details Verification Required",
+  mathWarning: "Calculated total differs from bill total. Please double check values.",
+  ocrSuccessMessage: "Receipt OCR extracted successfully. Verify fields below.",
+
+  // Trips Screen
+  assignedTripsTitle: "Assigned Trips & Shipments",
+  origin: "Origin",
+  destination: "Destination",
+  cargo: "Cargo",
+  weight: "Weight",
+  activeTrip: "Active Trip",
+  completedTrips: "Completed Trips",
+  noTrips: "No active trips assigned.",
+
+  // Notifications Screen
+  alertsTitle: "Driver Notifications & Alerts",
+  noNotifications: "No new notifications.",
+
+  // Profile & Settings
+  driverProfile: "Driver Profile & Settings",
+  languageSelector: "Language / மொழி",
+  englishOption: "English",
+  tamilOption: "தமிழ்",
+  licenseNumber: "Driver License No.",
+  phoneNumber: "Phone Number",
+  currentLanguage: "Current Language",
+  signOut: "Sign Out",
+  confirmSignOut: "Are you sure you want to sign out?",
+
+  // Messages & Alerts
+  submittedSuccessfully: "Submitted successfully!",
+  submissionFailed: "Submission failed. Please try again.",
+  networkError: "Network connection failed. Please check connection.",
+  fillRequiredFields: "Please fill in all required fields.",
+  cameraError: "Unable to capture bill photo. Please try again.",
+};

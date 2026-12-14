@@ -4,10 +4,12 @@ import Header from '../../components/Header';
 import Card from '../../components/Card';
 import { colors } from '../../theme/colors';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../i18n';
 import { driverApi } from '../../services/api';
 
 export default function NotificationsScreen({ onBack }) {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -64,7 +66,7 @@ export default function NotificationsScreen({ onBack }) {
   return (
     <View style={styles.container}>
       <Header 
-        title="Notifications" 
+        title={t('alertsTitle')} 
         subtitle="In-app alerts and audit submission status updates" 
         showBack={!!onBack}
         onBack={onBack}
@@ -73,13 +75,12 @@ export default function NotificationsScreen({ onBack }) {
       {loading ? (
         <View style={styles.center}>
           <ActivityIndicator size="large" color={colors.primary} />
-          <Text style={styles.loadingText}>Loading Notifications...</Text>
+          <Text style={styles.loadingText}>{t('loading')}</Text>
         </View>
       ) : notifications.length === 0 ? (
         <View style={styles.center}>
           <Text style={styles.emptyIcon}>🔔</Text>
-          <Text style={styles.emptyTitle}>No Notifications</Text>
-          <Text style={styles.emptySub}>You are all caught up with your notifications.</Text>
+          <Text style={styles.emptyTitle}>{t('noNotifications')}</Text>
         </View>
       ) : (
         <FlatList

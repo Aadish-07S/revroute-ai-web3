@@ -60,13 +60,24 @@ export const driverApi = {
   }, driverId),
 
   // Document Upload & OCR Extractor
-  uploadDocument: async (fileUri, fileName, mimeType, docType = 'fuel') => {
+  uploadDocument: async (fileUri, fileName, mimeType, docType = 'fuel', driverId = 2) => {
     const formData = new FormData();
-    formData.append('file', {
-      uri: fileUri,
-      name: fileName || `receipt_${Date.now()}.${mimeType?.split('/')[1] || 'jpg'}`,
-      type: mimeType || 'image/jpeg',
-    });
+
+    let fileToAppend;
+    if (typeof window !== 'undefined' && (fileUri.startsWith('http') || fileUri.startsWith('blob:') || fileUri.startsWith('data:'))) {
+      const response = await fetch(fileUri);
+      const blob = await response.blob();
+      const cleanName = fileName || `receipt_${Date.now()}.${mimeType?.split('/')[1] || 'jpg'}`;
+      fileToAppend = new File([blob], cleanName, { type: blob.type || mimeType || 'image/jpeg' });
+    } else {
+      fileToAppend = {
+        uri: fileUri,
+        name: fileName || `receipt_${Date.now()}.${mimeType?.split('/')[1] || 'jpg'}`,
+        type: mimeType || 'image/jpeg',
+      };
+    }
+
+    formData.append('file', fileToAppend);
     formData.append('doc_type', docType);
 
     const res = await fetch(`${API_BASE_URL}/documents/upload`, {
@@ -74,12 +85,19 @@ export const driverApi = {
       body: formData,
       headers: {
         'Accept': 'application/json',
+        'X-Driver-ID': String(driverId),
       },
     });
 
     if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.detail || 'Document upload failed.');
+      let errorDetail = 'Document upload failed.';
+      try {
+        const err = await res.json();
+        errorDetail = err.detail || errorDetail;
+      } catch (e) {
+        errorDetail = res.statusText;
+      }
+      throw new Error(errorDetail);
     }
 
     return await res.json();

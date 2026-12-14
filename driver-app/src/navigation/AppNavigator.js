@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, StatusBar, Platform } from 'react-native';
 import { useAuth } from '../context/AuthContext';
-import { colors } from '../theme/colors';
+import { useLanguage } from '../i18n';
+import { COLORS, colors } from '../theme/colors';
 
 // Screens
 import LoginScreen from '../screens/auth/LoginScreen';
@@ -19,6 +20,7 @@ import VehicleScreen from '../screens/vehicle/VehicleScreen';
 
 export default function AppNavigator() {
   const { isAuthenticated, loading } = useAuth();
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState('Home');
 
   // Sub-screen stack state for nested flows
@@ -27,6 +29,17 @@ export default function AppNavigator() {
 
   const [maintSubScreen, setMaintSubScreen] = useState('History'); // 'History' | 'Add' | 'Review'
   const [maintRouteData, setMaintRouteData] = useState(null);
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setActiveTab('Home');
+      setFuelSubScreen('History');
+      setFuelRouteData(null);
+      setMaintSubScreen('History');
+      setMaintRouteData(null);
+    }
+  }, [isAuthenticated]);
+
 
   if (loading) {
     return (
@@ -151,11 +164,11 @@ export default function AppNavigator() {
   };
 
   const tabs = [
-    { id: 'Home', label: 'Home', icon: '🏠' },
-    { id: 'Fuel', label: 'Fuel', icon: '⛽' },
-    { id: 'Maintenance', label: 'Repair', icon: '🛠️' },
-    { id: 'Trips', label: 'Trips', icon: '🚛' },
-    { id: 'Profile', label: 'Profile', icon: '👤' },
+    { id: 'Home', label: t('home'), icon: '🏠' },
+    { id: 'Fuel', label: t('fuel'), icon: '⛽' },
+    { id: 'Maintenance', label: t('maintenance'), icon: '🛠️' },
+    { id: 'Trips', label: t('trips'), icon: '🚛' },
+    { id: 'Profile', label: t('profile'), icon: '👤' },
   ];
 
   return (

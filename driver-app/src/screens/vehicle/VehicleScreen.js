@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, ScrollView, RefreshControl } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, RefreshControl, Platform } from 'react-native';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../i18n';
 import { driverApi } from '../../services/api';
 import { COLORS } from '../../theme/colors';
 import Header from '../../components/Header';
@@ -9,6 +10,7 @@ import Badge from '../../components/Badge';
 
 export default function VehicleScreen() {
   const { currentUser } = useAuth();
+  const { t } = useLanguage();
   const [vehicle, setVehicle] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -34,7 +36,7 @@ export default function VehicleScreen() {
   return (
     <View style={styles.flex}>
       <Header
-        title="Assigned Vehicle Details"
+        title={t('myVehicle')}
         subtitle={`Fleet Master — ${assignedTruck}`}
       />
 

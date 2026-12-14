@@ -12,6 +12,13 @@ export const COLORS = {
   warning: '#F59E0B',
   danger: '#EF4444',
   
+  // Aliases for compatibility
+  primary: '#2563EB',
+  secondary: '#14B8A6',
+  surface: '#FFFFFF',
+  textPrimary: '#0F172A',
+  textMuted: '#64748B',
+
   // Status Accents
   moving: '#10B981',
   idle: '#2563EB',
@@ -25,3 +32,7 @@ export const COLORS = {
   roseLight: '#FEF2F2',
   emeraldLight: '#ECFDF5',
 };
+
+export const colors = COLORS;
+export default COLORS;
+

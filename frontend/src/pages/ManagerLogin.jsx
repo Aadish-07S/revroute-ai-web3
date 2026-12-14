@@ -23,7 +23,7 @@ export default function ManagerLogin({ onLoginSuccess, onBackToWelcome, onSwitch
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1B32] text-white flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-[#111C30] text-white flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-md bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl p-6 sm:p-8 space-y-6 relative">
         {/* Back to Welcome Page Button */}
         {onBackToWelcome && (
@@ -37,11 +37,11 @@ export default function ManagerLogin({ onLoginSuccess, onBackToWelcome, onSwitch
 
         {/* Brand */}
         <div className="text-center space-y-2">
-          <div className="w-14 h-14 bg-blue-600 rounded-2xl mx-auto flex items-center justify-center font-extrabold text-white text-xl shadow-lg shadow-blue-600/30">
+          <div className="w-14 h-14 bg-[#4169E1] rounded-2xl mx-auto flex items-center justify-center font-extrabold text-white text-xl shadow-lg shadow-blue-600/30">
             RR
           </div>
           <h1 className="text-2xl font-bold tracking-tight">RevRoute AI</h1>
-          <p className="text-xs text-teal-400 font-semibold uppercase tracking-wider">Manager & Admin Portal</p>
+          <p className="text-xs text-[#0D9488] font-bold uppercase tracking-wider">Manager & Admin Portal</p>
         </div>
 
         {/* Login Form */}
@@ -59,7 +59,7 @@ export default function ManagerLogin({ onLoginSuccess, onBackToWelcome, onSwitch
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500"
+              className="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-[#4169E1]"
               placeholder="manager@revroute.ai"
             />
           </div>
@@ -71,7 +71,7 @@ export default function ManagerLogin({ onLoginSuccess, onBackToWelcome, onSwitch
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-blue-500"
+              className="w-full px-4 py-3 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-[#4169E1]"
               placeholder="••••••••"
             />
           </div>
@@ -79,7 +79,7 @@ export default function ManagerLogin({ onLoginSuccess, onBackToWelcome, onSwitch
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-blue-600 hover:bg-blue-500 font-bold text-sm rounded-xl shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-3.5 bg-[#4169E1] hover:bg-blue-600 font-bold text-sm rounded-xl shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition-colors"
           >
             {loading ? 'Signing In...' : 'Continue as Manager'} <ArrowRight size={16} />
           </button>

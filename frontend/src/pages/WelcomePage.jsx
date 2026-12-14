@@ -3,24 +3,24 @@ import { UserCheck, Truck, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-
 
 export default function WelcomePage({ onSelectManager, onSelectDriver }) {
   return (
-    <div className="min-h-screen bg-[#0B1B32] text-slate-100 flex flex-col justify-between selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-[#111C30] text-slate-100 flex flex-col justify-between selection:bg-[#4169E1] selection:text-white">
       {/* Top Header / Branding Bar */}
-      <header className="w-full border-b border-slate-800/80 bg-[#0B1B32]/90 backdrop-blur-md sticky top-0 z-20">
+      <header className="w-full border-b border-slate-800/80 bg-[#111C30]/90 backdrop-blur-md sticky top-0 z-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-lg shadow-lg shadow-blue-600/30 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#4169E1] text-white flex items-center justify-center font-extrabold text-lg shadow-lg shadow-blue-600/30 shrink-0">
               RR
             </div>
             <div>
               <span className="font-extrabold text-white text-lg tracking-tight block">REVROUTE AI</span>
-              <span className="text-[11px] text-teal-400 font-semibold tracking-wider uppercase block">
+              <span className="text-[11px] text-[#0D9488] font-bold tracking-wider uppercase block">
                 Detect. Analyze. Recover.
               </span>
             </div>
           </div>
 
           <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs text-slate-300">
-            <ShieldCheck size={14} className="text-teal-400" />
+            <ShieldCheck size={14} className="text-[#0D9488]" />
             <span>AI Fleet Audit Platform</span>
           </div>
         </div>

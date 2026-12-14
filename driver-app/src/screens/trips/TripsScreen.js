@@ -5,10 +5,12 @@ import Card from '../../components/Card';
 import Badge from '../../components/Badge';
 import { colors } from '../../theme/colors';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../i18n';
 import { driverApi } from '../../services/api';
 
 export default function TripsScreen({ onBack }) {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [trips, setTrips] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -51,7 +53,7 @@ export default function TripsScreen({ onBack }) {
           <View style={styles.routePoint}>
             <Text style={styles.dotOrigin}>🟢</Text>
             <View style={styles.routeText}>
-              <Text style={styles.routeLabel}>ORIGIN</Text>
+              <Text style={styles.routeLabel}>{t('origin')}</Text>
               <Text style={styles.routeLocation}>{item.origin}</Text>
             </View>
           </View>
@@ -61,7 +63,7 @@ export default function TripsScreen({ onBack }) {
           <View style={styles.routePoint}>
             <Text style={styles.dotDest}>🔴</Text>
             <View style={styles.routeText}>
-              <Text style={styles.routeLabel}>DESTINATION</Text>
+              <Text style={styles.routeLabel}>{t('destination')}</Text>
               <Text style={styles.routeLocation}>{item.destination}</Text>
             </View>
           </View>
@@ -75,7 +77,7 @@ export default function TripsScreen({ onBack }) {
             <Text style={styles.metaVal}>{item.customer_name || 'N/A'}</Text>
           </View>
           <View style={styles.metaItem}>
-            <Text style={styles.metaLabel}>Cargo / Type</Text>
+            <Text style={styles.metaLabel}>{t('cargo')}</Text>
             <Text style={styles.metaVal}>{item.cargo_description || 'General Freight'}</Text>
           </View>
         </View>
@@ -86,7 +88,7 @@ export default function TripsScreen({ onBack }) {
             <Text style={styles.rateVal}>₹{(item.agreed_rate || 0).toLocaleString()}</Text>
           </View>
           <View style={styles.metaItem}>
-            <Text style={styles.metaLabel}>Pickup / Delivery Date</Text>
+            <Text style={styles.metaLabel}>Date</Text>
             <Text style={styles.metaVal}>{item.dispatch_date || item.created_at?.split('T')[0] || 'Today'}</Text>
           </View>
         </View>
@@ -97,7 +99,7 @@ export default function TripsScreen({ onBack }) {
   return (
     <View style={styles.container}>
       <Header 
-        title="Assigned Trips" 
+        title={t('assignedTripsTitle')} 
         subtitle="Manage current shipments and route schedules" 
         showBack={!!onBack}
         onBack={onBack}
@@ -106,19 +108,19 @@ export default function TripsScreen({ onBack }) {
       {loading ? (
         <View style={styles.center}>
           <ActivityIndicator size="large" color={colors.primary} />
-          <Text style={styles.loadingText}>Fetching Assigned Trips...</Text>
+          <Text style={styles.loadingText}>{t('loading')}</Text>
         </View>
       ) : error ? (
         <View style={styles.center}>
           <Text style={styles.errorText}>{error}</Text>
           <TouchableOpacity style={styles.retryBtn} onPress={fetchTrips}>
-            <Text style={styles.retryText}>Retry</Text>
+            <Text style={styles.retryText}>{t('retry')}</Text>
           </TouchableOpacity>
         </View>
       ) : trips.length === 0 ? (
         <View style={styles.center}>
           <Text style={styles.emptyIcon}>🚚</Text>
-          <Text style={styles.emptyTitle}>No Active Trips Assigned</Text>
+          <Text style={styles.emptyTitle}>{t('noTrips')}</Text>
           <Text style={styles.emptySubtitle}>You currently have no active assigned route shipments.</Text>
         </View>
       ) : (

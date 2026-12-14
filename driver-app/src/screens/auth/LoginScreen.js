@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, TextInput, StyleSheet, ScrollView, TouchableOpacity, Platform } from 'react-native';
 import { useAuth } from '../../context/AuthContext';
+import { useLanguage } from '../../i18n';
 import { COLORS } from '../../theme/colors';
 import Card from '../../components/Card';
 import Button from '../../components/Button';
 
 export default function LoginScreen({ onLoginSuccess }) {
   const { login, setDemoDriver, loading, error } = useAuth();
+  const { t } = useLanguage();
   const [email, setEmail] = useState('driver1@revroute.ai');
   const [password, setPassword] = useState('password');
 
@@ -19,10 +21,15 @@ export default function LoginScreen({ onLoginSuccess }) {
     }
   };
 
-  const handleQuickSelect = (driverEmail) => {
+  const handleQuickSelect = async (driverEmail) => {
     setEmail(driverEmail);
     setPassword('password');
-    setDemoDriver(driverEmail);
+    try {
+      const user = await login(driverEmail, 'password');
+      if (onLoginSuccess) onLoginSuccess(user);
+    } catch (e) {
+      await setDemoDriver(driverEmail);
+    }
   };
 
   return (
@@ -36,7 +43,7 @@ export default function LoginScreen({ onLoginSuccess }) {
       </View>
 
       <Card style={styles.card}>
-        <Text style={styles.formTitle}>Driver Sign In</Text>
+        <Text style={styles.formTitle}>{t('loginTitle')}</Text>
 
         {error && (
           <View style={styles.errorBox}>
@@ -45,7 +52,7 @@ export default function LoginScreen({ onLoginSuccess }) {
         )}
 
         <View style={styles.inputGroup}>
-          <Text style={styles.label}>Driver Email</Text>
+          <Text style={styles.label}>{t('emailLabel')}</Text>
           <TextInput
             style={styles.input}
             value={email}
@@ -58,7 +65,7 @@ export default function LoginScreen({ onLoginSuccess }) {
         </View>
 
         <View style={styles.inputGroup}>
-          <Text style={styles.label}>Password</Text>
+          <Text style={styles.label}>{t('passwordLabel')}</Text>
           <TextInput
             style={styles.input}
             value={password}
@@ -70,7 +77,7 @@ export default function LoginScreen({ onLoginSuccess }) {
         </View>
 
         <Button
-          title={loading ? 'Signing In...' : 'Continue as Driver'}
+          title={loading ? t('loading') : t('signInButton')}
           onPress={handleSubmit}
           loading={loading}
           style={styles.submitBtn}
@@ -78,7 +85,7 @@ export default function LoginScreen({ onLoginSuccess }) {
 
         <View style={styles.divider} />
 
-        <Text style={styles.demoHeader}>Quick Demo Driver Sign-In</Text>
+        <Text style={styles.demoHeader}>{t('selectDemoAccount')}</Text>
 
         <View style={styles.demoGrid}>
           <TouchableOpacity

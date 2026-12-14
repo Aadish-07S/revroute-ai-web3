@@ -99,7 +99,7 @@ export default function Vehicles() {
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="w-full sm:w-auto px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-lg shadow-xs flex items-center justify-center gap-1.5 transition-colors shrink-0"
+          className="w-full sm:w-auto px-4 py-2 bg-[#4169E1] hover:bg-blue-600 text-white text-xs font-bold rounded-lg shadow-xs flex items-center justify-center gap-1.5 transition-colors shrink-0"
         >
           <Plus size={16} /> Add Vehicle
         </button>
@@ -112,16 +112,16 @@ export default function Vehicles() {
           <Truck size={40} className="mx-auto text-slate-400 mb-3" />
           <h3 className="font-bold text-slate-800 text-sm sm:text-base">No Vehicles Found</h3>
           <p className="text-xs text-slate-500 mt-1 mb-4">Add fleet vehicles to record maintenance and fuel logs.</p>
-          <button onClick={() => setIsModalOpen(true)} className="px-4 py-2 bg-blue-600 text-white text-xs font-semibold rounded-lg">
+          <button onClick={() => setIsModalOpen(true)} className="px-4 py-2 bg-[#4169E1] text-white text-xs font-bold rounded-lg">
             Add Vehicle
           </button>
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-xl border border-slate-200/90 shadow-2xs overflow-hidden">
           {/* Scrollable Container for Table */}
           <div className="overflow-x-auto min-w-full block">
             <table className="w-full text-left text-sm min-w-[750px]">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase text-[11px] font-semibold tracking-wider">
+              <thead className="bg-slate-100/90 border-b border-slate-200 text-slate-600 uppercase text-[11px] font-bold tracking-wider">
                 <tr>
                   <th className="px-4 sm:px-6 py-3.5">Vehicle ID</th>
                   <th className="px-4 sm:px-6 py-3.5">Vehicle Class</th>
@@ -134,9 +134,9 @@ export default function Vehicles() {
               <tbody className="divide-y divide-slate-200">
                 {vehicles.map((v) => (
                   <tr key={v.vehicle_id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="px-4 sm:px-6 py-4 font-bold text-blue-600 font-mono text-xs">{v.vehicle_id}</td>
+                    <td className="px-4 sm:px-6 py-4 font-bold text-[#4169E1] font-mono text-xs">{v.vehicle_id}</td>
                     <td className="px-4 sm:px-6 py-4 font-semibold text-slate-900">{v.vehicle_class}</td>
-                    <td className="px-4 sm:px-6 py-4 text-slate-700 font-mono text-xs">{v.license_plate}</td>
+                    <td className="px-4 sm:px-6 py-4 text-slate-700 font-mono text-xs font-semibold">{v.license_plate}</td>
                     <td className="px-4 sm:px-6 py-4">
                       <div className="text-xs">
                         <span className="text-emerald-700 font-bold block">{v.expected_mileage_km_l} km/L</span>

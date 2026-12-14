@@ -48,16 +48,16 @@ export default function Sidebar({ activePage, setActivePage, isOpen, onClose }) 
   };
 
   const navContent = (
-    <div className="flex flex-col h-full text-slate-300 select-none">
+    <div className="flex flex-col h-full text-slate-300 select-none bg-[#111C30]">
       {/* Brand Header */}
-      <div className="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
+      <div className="p-4 sm:p-5 border-b border-slate-800/80 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white shadow-md shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-[#4169E1] flex items-center justify-center font-bold text-white shadow-md shrink-0">
             RR
           </div>
           <div className="min-w-0">
             <h1 className="font-bold text-white text-base sm:text-lg tracking-tight truncate">REVROUTE AI</h1>
-            <p className="text-[10px] sm:text-[11px] text-teal-400 font-medium tracking-wide uppercase truncate">Detect. Analyze. Recover.</p>
+            <p className="text-[10px] sm:text-[11px] text-[#0D9488] font-bold tracking-wider uppercase truncate">Detect. Analyze. Recover.</p>
           </div>
         </div>
         {/* Close Button for Mobile Drawer */}
@@ -76,7 +76,7 @@ export default function Sidebar({ activePage, setActivePage, isOpen, onClose }) 
           if (section.header) {
             return (
               <div key={idx} className="space-y-1">
-                <div className="px-3 text-[10px] sm:text-[11px] font-semibold tracking-wider text-slate-400 uppercase my-2">
+                <div className="px-3 text-[10px] sm:text-[11px] font-bold tracking-wider text-slate-400/90 uppercase my-2">
                   {section.header}
                 </div>
                 {section.items.map((item) => {
@@ -88,8 +88,8 @@ export default function Sidebar({ activePage, setActivePage, isOpen, onClose }) 
                       onClick={() => handleNavClick(item.id)}
                       className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-xs sm:text-sm font-medium transition-all duration-150 ${
                         isActive
-                          ? 'bg-blue-600 text-white shadow-sm font-semibold'
-                          : 'hover:bg-slate-800/80 text-slate-300 hover:text-white'
+                          ? 'bg-[#4169E1] text-white shadow-sm font-semibold'
+                          : 'hover:bg-slate-800/90 text-slate-300 hover:text-white'
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
@@ -112,8 +112,8 @@ export default function Sidebar({ activePage, setActivePage, isOpen, onClose }) 
               onClick={() => handleNavClick(section.id)}
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-md text-xs sm:text-sm font-medium transition-all duration-150 ${
                 isActive
-                  ? 'bg-blue-600 text-white shadow-sm font-semibold'
-                  : 'hover:bg-slate-800/80 text-slate-300 hover:text-white'
+                  ? 'bg-[#4169E1] text-white shadow-sm font-semibold'
+                  : 'hover:bg-slate-800/90 text-slate-300 hover:text-white'
               }`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
@@ -127,14 +127,14 @@ export default function Sidebar({ activePage, setActivePage, isOpen, onClose }) 
       </div>
 
       {/* Footer User Info */}
-      <div className="p-3.5 sm:p-4 border-t border-slate-800 bg-slate-900/50 flex items-center justify-between">
+      <div className="p-3.5 sm:p-4 border-t border-slate-800/80 bg-slate-900/60 flex items-center justify-between">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center font-semibold text-xs border border-teal-500/30 shrink-0">
+          <div className="w-8 h-8 rounded-full bg-[#0D9488]/20 text-[#0D9488] flex items-center justify-center font-bold text-xs border border-[#0D9488]/30 shrink-0">
             FM
           </div>
           <div className="text-xs min-w-0">
             <p className="font-semibold text-slate-200 truncate">Fleet Manager</p>
-            <p className="text-[10px] text-slate-400 truncate">manager@revroute.ai</p>
+            <p className="text-[10px] text-slate-400 font-mono truncate">manager@revroute.ai</p>
           </div>
         </div>
       </div>
@@ -144,7 +144,7 @@ export default function Sidebar({ activePage, setActivePage, isOpen, onClose }) 
   return (
     <>
       {/* Desktop Sticky Sidebar (Visible on lg screens: >= 1024px) */}
-      <aside className="w-64 bg-[#0B1B32] border-r border-slate-800 shadow-xl hidden lg:flex flex-col h-screen sticky top-0 shrink-0 z-30">
+      <aside className="w-64 bg-[#111C30] border-r border-slate-800/80 shadow-xl hidden lg:flex flex-col h-screen sticky top-0 shrink-0 z-30">
         {navContent}
       </aside>
 
@@ -157,7 +157,7 @@ export default function Sidebar({ activePage, setActivePage, isOpen, onClose }) 
             onClick={onClose}
           />
           {/* Drawer Panel */}
-          <aside className="relative w-64 max-w-[80vw] bg-[#0B1B32] border-r border-slate-800 shadow-2xl flex flex-col h-full z-50 animate-in slide-in-from-left duration-200">
+          <aside className="relative w-64 max-w-[80vw] bg-[#111C30] border-r border-slate-800/80 shadow-2xl flex flex-col h-full z-50 animate-in slide-in-from-left duration-200">
             {navContent}
           </aside>
         </div>
