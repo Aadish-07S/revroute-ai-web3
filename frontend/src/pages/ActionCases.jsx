@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import Modal from '../components/Modal';
+import OnChainSettle from '../components/OnChainSettle';
 import StatusBadge from '../components/StatusBadge';
 import { CheckSquare, Edit, CheckCircle } from 'lucide-react';
 
@@ -91,6 +92,7 @@ export default function ActionCases() {
                 <th className="px-4 sm:px-5 py-3.5">Recovered / Corrected</th>
                 <th className="px-4 sm:px-5 py-3.5">Assigned To</th>
                 <th className="px-4 sm:px-5 py-3.5">Status</th>
+                <th className="px-4 sm:px-5 py-3">On-chain</th>
                 <th className="px-4 sm:px-5 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
@@ -104,6 +106,7 @@ export default function ActionCases() {
                   <td className="px-4 sm:px-5 py-4 font-extrabold text-emerald-700">₹{c.recovered_or_corrected_amount.toLocaleString('en-IN')}</td>
                   <td className="px-4 sm:px-5 py-4 text-slate-600 text-xs">{c.assigned_to}</td>
                   <td className="px-4 sm:px-5 py-4"><StatusBadge status={c.status} /></td>
+                  <td className="px-4 sm:px-5 py-4"><OnChainSettle c={c} /></td>
                   <td className="px-4 sm:px-5 py-4 text-right">
                     <button
                       onClick={() => handleEdit(c)}
